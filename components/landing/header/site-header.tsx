@@ -7,14 +7,17 @@ import { MobileNav } from "./mobile-nav";
 
 /*
   The frosted bar: the skip link, the brand, three links, the motion switch, Sign In and the obsidian
-  Get Started. Routes outside this landing page (/marketplace, /auth/*) are not prefetched: they are
-  served by the rest of the site.
+  Get Started. The pages this app serves (the landing and the marketplace) are prefetched; the routes it
+  does not (/auth/*) are served by the rest of the site and never are. `current` is the page's own link
+  (aria-current), `skipTo` the id of the page's <main>.
 */
-export function SiteHeader() {
+const LOCAL = new Set<string>(["/", "/marketplace"]);
+
+export function SiteHeader({ current = "/", skipTo = "main" }: { current?: string; skipTo?: string }) {
   return (
     <header className="nav fixed inset-x-0 top-0 z-50 border-b border-line bg-canvas/85 backdrop-blur-md">
       <a
-        href="#main"
+        href={`#${skipTo}`}
         className="sr-only z-80 rounded-full bg-ink px-5 py-3 text-[14px] font-medium text-canvas focus:not-sr-only focus:absolute focus:top-3 focus:left-3"
       >
         Skip to content
@@ -36,8 +39,8 @@ export function SiteHeader() {
                 <li key={link.href}>
                   <Link
                     href={link.href}
-                    prefetch={link.href === "/" ? undefined : false}
-                    aria-current={link.href === "/" ? "page" : undefined}
+                    prefetch={LOCAL.has(link.href) ? undefined : false}
+                    aria-current={link.href === current ? "page" : undefined}
                     {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
                     className="link-draw inline-flex items-center gap-1 text-[15px] font-medium text-graphite hover:text-ink aria-[current=page]:text-ink"
                   >
@@ -67,7 +70,7 @@ export function SiteHeader() {
           <Link href={nav.getStarted.href} prefetch={false} className="btn btn-ink btn-sm hidden lg:inline-flex">
             {nav.getStarted.label}
           </Link>
-          <MobileNav links={nav.links} signIn={nav.signIn} getStarted={nav.getStarted} />
+          <MobileNav links={nav.links} signIn={nav.signIn} getStarted={nav.getStarted} current={current} local={[...LOCAL]} />
         </div>
       </div>
     </header>

@@ -14,10 +14,16 @@ export function MobileNav({
   links,
   signIn,
   getStarted,
+  current = "/",
+  local = ["/"],
 }: {
   links: readonly NavLink[];
   signIn: NavLink;
   getStarted: NavLink;
+  /** the page's own link, marked aria-current */
+  current?: string;
+  /** the routes this app serves, prefetched; the rest of the site's are not */
+  local?: readonly string[];
 }) {
   const [open, setOpen] = useState(false);
   const reduced = useReducedMotion();
@@ -82,9 +88,9 @@ export function MobileNav({
                     <Link
                       ref={i === 0 ? firstLinkRef : undefined}
                       href={link.href}
-                      prefetch={link.href === "/" ? undefined : false}
+                      prefetch={local.includes(link.href) ? undefined : false}
                       onClick={close}
-                      aria-current={link.href === "/" ? "page" : undefined}
+                      aria-current={link.href === current ? "page" : undefined}
                       {...(link.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
                       className="flex items-baseline gap-5 py-5 text-[28px] leading-none font-medium tracking-[-0.03em] text-ink"
                     >

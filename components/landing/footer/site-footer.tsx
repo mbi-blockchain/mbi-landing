@@ -20,19 +20,21 @@ const linkClass = "link-draw inline-flex min-h-11 items-center text-[15px] text-
   brand, the three link columns, the contact block and the legal line, set apart by air alone.
   The band opens with the same air as the section above it closes with, so the change of ground reads
   as one gap, the page's usual one: 72px a side (below md (--padt + --padb) / 2, from md --padb).
+  `coordinate` is the close's place in the page's sheet numbering; `titleId` keeps the heading's id
+  unique while another page's footer stays mounted in the background (the router keeps routes alive).
 */
-export function SiteFooter() {
+export function SiteFooter({ coordinate = "08 / Get started", titleId = "close-title" }: { coordinate?: string; titleId?: string }) {
   return (
     <footer
-      aria-labelledby="close-title"
+      aria-labelledby={titleId}
       className="closing bp-frame relative bg-ink text-canvas [--frame-ink:rgb(255_255_255/0.07)] [--tick-ink:rgb(255_255_255/0.3)]"
     >
       <div className="wrap flex min-h-[100svh] flex-col pt-[calc((var(--padt)_+_var(--padb))_/_2)] pb-[var(--padb)] md:pt-[var(--padb)]">
         {/* row one: the close */}
         <div>
-          <p className="mono-label text-[#a3a3a8]">08 / Get started</p>
+          <p className="mono-label text-[#a3a3a8]">{coordinate}</p>
           <h2
-            id="close-title"
+            id={titleId}
             className="mt-5 max-w-[13ch] text-[clamp(44px,6.4vw,100px)] leading-[0.95] font-medium tracking-tighter text-canvas"
           >
             {footer.close.title}

@@ -66,6 +66,23 @@
   --s-3: 12px;
   --s-4: 16px;
   --r-lg: 2rem;
+  /* the rest of the kit's tokens the marketplace's pinned-chapters reads (the skill's system.css values;
+     one 24px gutter at every width, the gap of the page's own 12-column grids) */
+  --s-2: 8px;
+  --s-5: 24px;
+  --s-6: 32px;
+  --s-7: 48px;
+  --gutter: 24px;
+  --font-text: var(--font-geist), ui-sans-serif, system-ui, sans-serif;
+  --r-md: 12px;
+  /* the lit ground under a drawn window: the blueprint's grid paper on a step darker alabaster */
+  --ground-bg:
+    linear-gradient(to right, rgb(17 18 20 / 0.05) 1px, transparent 1px) -1px -1px / 24px 24px,
+    linear-gradient(to bottom, rgb(17 18 20 / 0.05) 1px, transparent 1px) -1px -1px / 24px 24px, #efefea;
+
+  /* the marketplace's sticky parts: the utility bar (from lg) and the category rail (below lg) */
+  --mk-bar: 74px;
+  --mk-sticky: 61px;
 }
 
 @media (min-width: 768px) {
@@ -80,6 +97,7 @@
 @media (min-width: 1024px) {
   :root {
     --gut: 80px;
+    --mk-sticky: var(--mk-bar);
   }
 }
 
@@ -504,6 +522,28 @@ section#about p.mo-wh__text {
     transparent var(--mo-r)
   );
   will-change: auto;
+}
+
+/* ── The marketplace ───────────────────────────────────────────────────── */
+
+/* the specification sheet is a modal <dialog>: the page under it stays still while it is open, and keeps
+   the scrollbar's gutter so it does not shift sideways when the scrollbar goes */
+html:has(dialog[data-spec-sheet][open]) {
+  overflow: hidden;
+  scrollbar-gutter: stable;
+}
+
+/* the browser's own clear button on the search field: the field draws its own */
+input[type="search"]::-webkit-search-cancel-button {
+  appearance: none;
+}
+
+/* on a phone the moment's drawn screens stand 16:9, as its photographs do there, so the three steps of
+   #how-it-works keep within a screen and a half */
+@media (max-width: 639px) {
+  [data-moment="pinned-chapters"]:not(.is-live) .mo-pc__visual.mo-pc__visual--lit {
+    aspect-ratio: 16 / 9;
+  }
 }
 
 /* ── The partnership map (the skill's diagram kit, public/assets/diagrams) ── */

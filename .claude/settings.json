@@ -1,0 +1,6 @@
+{
+  "enabledPlugins": {
+    "caveman@anthropic-plugin-directory": true,
+    "ponytail@ponytail": true
+  }
+}
