@@ -1,69 +1,49 @@
-import Image from "next/image";
+/*
+  PLAN
+  Kind: software (page type software, site-kind software). What is sold: a national, neutral
+  multi-blockchain infrastructure platform (MBI, by MIMOS Berhad under MOSTI); buyers are agencies,
+  enterprises and builders. Main action: Explore Marketplace; second: Get Started.
+  Deal: palette from the brief (alabaster #F8F8F6, obsidian #111214, one emerald #047857: a
+  sovereign, institutional green that reads as trust, never fintech neon) through `start.mjs brand`;
+  type geist (Geist + Geist Mono); hero split, text left 60 / live visual right 40; footer-dark,
+  close-type, rhythm surface-pairs (the adapter on white), buttons solid (the brief overrides the
+  dealt tonal); moments word-highlight (#about) and iris-opens (#adapter).
+  Screens at 1440x900: 01 hero 1 · 02 highlights 1 · 03 about 1 · 04 adapter 1 ·
+  05.1 services 1 · 05.2 capabilities 1 · 06 ecosystem 1 · 07.1 partnerships 1 ·
+  07.2 partner-benefits 1 · 08 footer.closing 1. The brief's Services and Partnerships each run as
+  two sheets with their own h2, so no section passes two screens on a phone (layout-v4: a long
+  feature grid is split, never shrunk). One diagram (the partnership map, 07.1).
+
+  Server Components throughout; client leaves only where something moves or is chosen:
+  interop blueprint, topology inspector, services modules, ecosystem dossier, partnership map,
+  mobile nav, motion switch, and the loader that starts the moments after hydration.
+*/
+import { SiteHeader } from "@/components/landing/header/site-header";
+import { Hero } from "@/components/landing/hero/hero";
+import { Highlights } from "@/components/landing/highlights/highlights";
+import { About } from "@/components/landing/about/about";
+import { Adapter } from "@/components/landing/adapter/adapter";
+import { Services } from "@/components/landing/services/services";
+import { Ecosystem } from "@/components/landing/ecosystem/ecosystem";
+import { Partnerships } from "@/components/landing/partnerships/partnerships";
+import { SiteFooter } from "@/components/landing/footer/site-footer";
+import { MomentsLoader } from "@/components/landing/moments-loader";
 
 export default function Home() {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.tsx
-            </code>{" "}
-            file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
+    <>
+      <SiteHeader />
+      <main id="main">
+        <Hero />
+        <Highlights />
+        <About />
+        <Adapter />
+        <Services />
+        <Ecosystem />
+        <Partnerships />
       </main>
-    </div>
+      <SiteFooter />
+      <MomentsLoader />
+    </>
   );
 }

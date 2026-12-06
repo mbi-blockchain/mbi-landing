@@ -1,0 +1,102 @@
+{
+  "alhidayah": {
+    "src": "/logos/mono/alhidayah.png",
+    "width": 144,
+    "height": 168
+  },
+  "bayanilogo": {
+    "src": "/logos/mono/bayanilogo.png",
+    "width": 302,
+    "height": 102
+  },
+  "blockchainicon": {
+    "src": "/logos/mono/blockchainicon.png",
+    "width": 168,
+    "height": 168
+  },
+  "eittlogo": {
+    "src": "/logos/mono/eittlogo.png",
+    "width": 560,
+    "height": 138
+  },
+  "enilogo": {
+    "src": "/logos/mono/enilogo.png",
+    "width": 547,
+    "height": 168
+  },
+  "lumen": {
+    "src": "/logos/mono/lumen.png",
+    "width": 553,
+    "height": 168
+  },
+  "mimoslogo": {
+    "src": "/logos/mono/mimoslogo.png",
+    "width": 167,
+    "height": 168
+  },
+  "mitracelogo": {
+    "src": "/logos/mono/mitracelogo.png",
+    "width": 510,
+    "height": 168
+  },
+  "mostilogo": {
+    "src": "/logos/mono/mostilogo.png",
+    "width": 189,
+    "height": 168
+  },
+  "myCert": {
+    "src": "/logos/mono/myCert.png",
+    "width": 526,
+    "height": 168
+  },
+  "mysejahtera": {
+    "src": "/logos/mono/mysejahtera.png",
+    "width": 191,
+    "height": 168
+  },
+  "polygonlogo": {
+    "src": "/logos/mono/polygonlogo.png",
+    "width": 168,
+    "height": 168
+  },
+  "proofeasy": {
+    "src": "/logos/mono/proofeasy.png",
+    "width": 560,
+    "height": 110
+  },
+  "quantumchainlogo": {
+    "src": "/logos/mono/quantumchainlogo.png",
+    "width": 168,
+    "height": 168
+  },
+  "rightcliq": {
+    "src": "/logos/mono/rightcliq.png",
+    "width": 267,
+    "height": 168
+  },
+  "trackrecord": {
+    "src": "/logos/mono/trackrecord.png",
+    "width": 167,
+    "height": 168
+  },
+  "unimy": {
+    "src": "/logos/mono/unimy.png",
+    "width": 246,
+    "height": 168
+  },
+  "zankologoo": {
+    "src": "/logos/mono/zankologoo.png",
+    "width": 560,
+    "height": 144
+  },
+  "zenithblox": {
+    "src": "/logos/mono/zenithblox.png",
+    "width": 560,
+    "height": 117
+  },
+  "zetrixlogo": {
+    "src": "/logos/mono/zetrixlogo.png",
+    "width": 560,
+    "height": 110
+  }
+}

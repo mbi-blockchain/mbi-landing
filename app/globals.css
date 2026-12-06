@@ -1,26 +1,515 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+/* ──────────────────────────────────────────────────────────────────────────
+   MBI — "Sovereign Swiss Editorial × Technical Blueprint"
+   Warm-alabaster light mode, one emerald accent, obsidian ink.
+   ────────────────────────────────────────────────────────────────────────── */
+
+@theme {
+  /* palette */
+  --color-canvas: #f8f8f6; /* warm architectural alabaster: the page ground */
+  --color-surface: #ffffff; /* elevated surfaces */
+  --color-ink: #111214; /* obsidian ink, never #000 */
+  --color-graphite: #52525b; /* body copy, 7.3:1 on canvas */
+  --color-muted: #6f6964; /* metadata: the brief's stone #78716C one step darker for AA margin */
+  --color-line: rgb(17 18 20 / 0.11); /* 1px hairline */
+  --color-line-strong: rgb(17 18 20 / 0.2);
+  --color-accent: #047857; /* deep sovereign emerald, the one accent */
+  --color-accent-deep: #065f46;
+  --color-accent-tint: #ecfdf5;
+  --color-obsidian-2: #1d1e21; /* a step up from ink, inside the dark footer */
+
+  /* shadows and curves */
+  --shadow-diffuse: 0 20px 40px -15px rgb(17 18 20 / 0.06);
+  --shadow-lift: 0 24px 48px -20px rgb(17 18 20 / 0.12);
+  --ease-ui: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --ease-enter: cubic-bezier(0.22, 1, 0.36, 1);
+
+  --radius-bento: 2rem;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-sans: var(--font-geist), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
 }
 
-@media (prefers-color-scheme: dark) {
+/* ── Rhythm tokens + the variables the skill's moment modules read ──────── */
+:root {
+  --gut: 16px; /* px-4 below md, as the brief asks */
+  --nav: 56px;
+  --padt: 96px;
+  --padb: 48px;
+
+  --frame-l: max(var(--gut), calc(50% - 640px));
+  --frame-r: min(calc(100% - var(--gut)), calc(50% + 640px));
+
+  /* type scale (1440 / 390) */
+  --t-h1: clamp(40px, 4.4vw + 9px, 76px);
+  --t-h2: clamp(32px, 2.2vw + 16px, 48px);
+  --t-h3: clamp(20px, 0.3vw + 19.5px, 24px); /* one size for every h3 */
+  --t-lead: clamp(18px, 0.3vw + 16px, 20px);
+  --t-statement: clamp(22px, 0.8vw + 16px, 28px); /* the word-highlight statement, a paragraph */
+
+  /* moments (assets/moments/*.css): tokens, ground and face */
+  --bg: #f8f8f6;
+  --surface: #ffffff;
+  --ink: #111214;
+  --muted: #6f6964;
+  --accent: #047857;
+  --line: rgb(17 18 20 / 0.11);
+  --p-bg: #f8f8f6;
+  --p-surface: #ffffff;
+  --p-inv-bg: #111214;
+  --font-display: var(--font-geist), ui-sans-serif, system-ui, sans-serif;
+  --display-weight: 500;
+  --display-tracking: -0.035em;
+  --s-3: 12px;
+  --s-4: 16px;
+  --r-lg: 2rem;
+}
+
+@media (min-width: 768px) {
   :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+    --gut: 48px;
+    --nav: 72px;
+    --padt: 120px;
+    --padb: 72px;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@media (min-width: 1024px) {
+  :root {
+    --gut: 80px;
+  }
+}
+
+/* ── Base ──────────────────────────────────────────────────────────────── */
+@layer base {
+  html {
+    background-color: var(--color-canvas);
+    color: var(--color-ink);
+    scroll-behavior: auto;
+    scroll-padding-top: 0;
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100%;
+    background-color: var(--color-canvas);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-feature-settings: "ss01", "cv11";
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+    hyphens: manual;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  ::selection {
+    background-color: var(--color-accent-tint);
+    color: var(--color-ink);
+  }
+
+  /* one focus ring, drawn at once, never animated */
+  :focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 2px;
+  }
+}
+
+/* ── Paper grain: fixed, never on a scrolling container ─────────────────── */
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 70;
+  pointer-events: none;
+  opacity: 0.025;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* ── Layout utilities ───────────────────────────────────────────────────── */
+
+/* the one container: equal left and right edges all the way down */
+@utility wrap {
+  width: min(100% - 2 * var(--gut), 1280px);
+  margin-inline: auto;
+  position: relative;
+  z-index: 1;
+}
+
+/* a section box: one or two screens (--h; --ht on a tablet, --hm on a phone), the h2 at --padt. The
+   .wrap runs from the top padding to the bottom padding, a flex column, so the block a section marks
+   flex-1 (a drawing, a pane, a ledger) takes what the screen leaves and every section ends its content
+   on its bottom padding: one gap between all sections, at every width. */
+@utility section-box {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-height: calc(var(--h, 1) * 100svh);
+  padding-top: var(--padt);
+  padding-bottom: var(--padb);
+  & > .wrap {
+    flex: 1 0 auto;
+  }
+  & > .wrap:not(.g2-wrap) {
+    display: flex;
+    flex-direction: column;
+  }
+  @media (min-width: 640px) and (max-width: 1023px) {
+    min-height: calc(var(--ht, var(--h, 1)) * 100svh);
+  }
+  @media (max-width: 639px) {
+    min-height: calc(var(--hm, var(--h, 1)) * 100lvh);
+  }
+}
+
+/* a two-screen section as two groups (layout-v4 .g2): each group fills one screen's content box,
+   the second starts --padt under the second screen's top. Below md the groups stack in one flow. */
+@utility g2-wrap {
+  display: flex;
+  flex-direction: column;
+  @media (min-width: 768px) {
+    display: grid;
+    grid-template-rows: auto auto;
+    row-gap: calc(var(--padt) + var(--padb));
+    & > * {
+      min-height: calc(100svh - var(--padt) - var(--padb));
+    }
+  }
+}
+
+/* blueprint frame: two 1px margin rules on the wrap's edges, full section height, and a short tick on
+   each where the section starts: across the seam with the section above, a registration "+". Drawn on
+   a layer under the content (::before), so the section keeps its plain ground colour: a button on it
+   reads as standing on that colour, and the hairlines are never taken for a picture ground. */
+@utility bp-frame {
+  isolation: isolate;
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background-image:
+      linear-gradient(var(--frame-ink, var(--color-line)), var(--frame-ink, var(--color-line))),
+      linear-gradient(var(--frame-ink, var(--color-line)), var(--frame-ink, var(--color-line))),
+      linear-gradient(var(--tick-ink, rgb(17 18 20 / 0.32)), var(--tick-ink, rgb(17 18 20 / 0.32))),
+      linear-gradient(var(--tick-ink, rgb(17 18 20 / 0.32)), var(--tick-ink, rgb(17 18 20 / 0.32)));
+    background-size:
+      1px 100%,
+      1px 100%,
+      13px 1px,
+      13px 1px;
+    background-position:
+      var(--frame-l) 0,
+      calc(var(--frame-r) - 1px) 0,
+      calc(var(--frame-l) - 6px) 0,
+      calc(var(--frame-r) - 7px) 0;
+    background-repeat: no-repeat;
+  }
+}
+
+/* blueprint grid paper, for canvases */
+@utility bp-grid {
+  background-image:
+    linear-gradient(to right, rgb(17 18 20 / 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(17 18 20 / 0.045) 1px, transparent 1px);
+  background-size: 24px 24px;
+  background-position: -1px -1px;
+}
+
+/* mono technical label: coordinates, indices, protocol tags */
+@utility mono-label {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  line-height: 1.35;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  font-weight: 500;
+}
+
+/* drawn underline for links: rests bare, draws left to right on hover/focus */
+@utility link-draw {
+  background-image: linear-gradient(currentColor, currentColor);
+  background-repeat: no-repeat;
+  background-position: 100% 100%;
+  background-size: 0% 1px;
+  padding-bottom: 2px;
+  transition:
+    background-size 120ms var(--ease-ui),
+    color 150ms var(--ease-ui);
+  &:hover,
+  &:focus-visible {
+    background-position: 0% 100%;
+    background-size: 100% 1px;
+    transition-duration: 150ms;
+  }
+}
+
+/* ── Buttons: one system. Step 1px up on hover, press 1px down at .98 ──── */
+@utility btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 48px;
+  padding-inline: 22px;
+  border-radius: 999px;
+  font-size: 15px;
+  font-weight: 500;
+  letter-spacing: -0.005em;
+  white-space: nowrap;
+  border: 1px solid transparent;
+  transition:
+    transform 120ms var(--ease-ui),
+    background-color 150ms var(--ease-ui),
+    border-color 150ms var(--ease-ui),
+    color 150ms var(--ease-ui);
+  @media (hover: hover) and (pointer: fine) {
+    &:hover {
+      transform: translateY(-1px);
+      transition-duration: 150ms;
+    }
+  }
+  &:active {
+    transform: translateY(1px) scale(0.98);
+    transition-duration: 90ms;
+  }
+  & .btn-arrow {
+    transition: transform 150ms var(--ease-ui);
+  }
+  &:hover .btn-arrow,
+  &:focus-visible .btn-arrow {
+    transform: translateX(3px);
+  }
+}
+
+@utility btn-primary {
+  background-color: var(--color-accent);
+  color: #ffffff;
+  &:hover {
+    background-color: var(--color-accent-deep);
+  }
+}
+
+@utility btn-ink {
+  background-color: var(--color-ink);
+  color: var(--color-canvas);
+  &:hover {
+    background-color: #2a2b2f;
+  }
+}
+
+@utility btn-secondary {
+  background-color: transparent;
+  color: var(--color-ink);
+  border-color: var(--color-line-strong);
+  &:hover {
+    background-color: rgb(17 18 20 / 0.04);
+    border-color: rgb(17 18 20 / 0.42);
+  }
+}
+
+/* the header's compact size of the one button */
+@utility btn-sm {
+  &.btn {
+    min-height: 40px;
+    padding-inline: 18px;
+    font-size: 14px;
+  }
+}
+
+/* a linked card: lifts 2px, border darkens a step, soft shadow on hover only */
+@utility card-link {
+  transition:
+    transform 120ms var(--ease-ui),
+    border-color 120ms var(--ease-ui),
+    box-shadow 120ms var(--ease-ui),
+    background-color 150ms var(--ease-ui);
+  @media (hover: hover) and (pointer: fine) {
+    &:hover {
+      transform: translateY(-2px);
+      border-color: var(--color-line-strong);
+      box-shadow: var(--shadow-lift);
+      transition-duration: 180ms;
+    }
+  }
+}
+
+/* ── The hero's entrance: once on load, CSS only, never hiding text without script ── */
+@keyframes enter-rise {
+  from {
+    transform: translateY(108%);
+  }
+  to {
+    transform: none;
+  }
+}
+
+@keyframes enter-fade {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes enter-settle {
+  from {
+    transform: scale(0.98);
+  }
+  to {
+    transform: none;
+  }
+}
+
+.enter-line {
+  display: block;
+  overflow: clip;
+  /* room for descenders under the mask */
+  padding-block: 0.04em 0.12em;
+  margin-block: -0.04em -0.12em;
+}
+
+.enter-line > span {
+  display: block;
+}
+
+html.m-enter [data-enter] .enter-line > span {
+  animation: enter-rise 700ms var(--ease-enter) both;
+  animation-delay: calc(var(--line, 0) * 80ms);
+}
+
+html.m-enter [data-enter] [data-enter-fade] {
+  animation: enter-fade 520ms var(--ease-enter) both;
+  animation-delay: calc(380ms + var(--i, 0) * 60ms);
+}
+
+html.m-enter [data-enter] [data-enter-media] {
+  animation: enter-settle 900ms var(--ease-enter) both;
+  transform-origin: 50% 40%;
+}
+
+/* ── Perpetual micro-motion: paused by the header's motion switch, still under reduced motion ── */
+@keyframes breathe {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 0.55;
+  }
+  50% {
+    transform: scale(2.4);
+    opacity: 0;
+  }
+}
+
+.breathe-dot {
+  position: relative;
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  border-radius: 999px;
+  background-color: var(--color-accent);
+  flex: none;
+}
+
+.breathe-dot::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background-color: var(--color-accent);
+  animation: breathe 2.4s var(--ease-ui) infinite;
+}
+
+/* the same breath on an SVG mark (the blueprint's live dot) */
+.svg-breathe {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: breathe 2.4s var(--ease-ui) infinite;
+}
+
+html[data-motion-paused] .breathe-dot::after,
+html[data-motion-paused] .motion-loop,
+html[data-motion-paused] .motion-loop * {
+  animation-play-state: paused !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html.m-enter [data-enter] .enter-line > span,
+  html.m-enter [data-enter] [data-enter-fade],
+  html.m-enter [data-enter] [data-enter-media] {
+    animation: none !important;
+  }
+
+  .breathe-dot::after,
+  .motion-loop,
+  .motion-loop * {
+    animation: none !important;
+  }
+
+  .btn,
+  .card-link {
+    transition-property: color, background-color, border-color !important;
+  }
+
+  .btn:hover,
+  .btn:active,
+  .card-link:hover {
+    transform: none !important;
+  }
+}
+
+/* ── Moments: page CSS around the skill's modules (never edits them) ───── */
+
+/* word-highlight sits in the sticky narrative at the h3 step, under the h2 */
+section#about p.mo-wh__text {
+  font-size: var(--t-statement);
+  line-height: 1.22;
+  max-width: 30ch;
+}
+
+/* iris-opens on the adapter: the ring is painted, never laid out. The module places and sizes its ring
+   box from the scroll (left, top, width and height from --mo-cx, --mo-cy and --mo-r), so every scroll
+   step moves a box up to the stage's size, which the browser counts as layout shift. Here the ring box
+   fills the stage once and the same accent hairline circle (radius --mo-r round --mo-cx / --mo-cy) is a
+   gradient, its edges softened by half a pixel as the module's own mask is, so only paint changes. */
+.mo-io > .mo-io__stage > .mo-io__ring {
+  inset: 0;
+  width: auto;
+  height: auto;
+  transform: none;
+  border: 0;
+  border-radius: 0;
+  background: radial-gradient(
+    circle at var(--mo-cx) var(--mo-cy),
+    transparent max(0px, calc(var(--mo-r) - 1.75px)),
+    var(--accent) max(0px, calc(var(--mo-r) - 1.25px)),
+    var(--accent) max(0px, calc(var(--mo-r) - 0.5px)),
+    transparent var(--mo-r)
+  );
+  will-change: auto;
+}
+
+/* ── The partnership map (the skill's diagram kit, public/assets/diagrams) ── */
+
+/* a node the light reaches answers with the kit's soft emerald ring and keeps its hairline edge: a hard
+   emerald edge would make a lit node read as an outlined button beside the page's own pair */
+.dg .dg-node.is-hit {
+  border-color: var(--dg-border);
 }
